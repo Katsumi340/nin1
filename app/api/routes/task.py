@@ -4,6 +4,7 @@ from app.api.dependencies import get_task_service
 from app.schemas.task import TaskSchema, TaskCreateSchema, TaskUpdateSchema
 from app.services.task import TaskNotFound, TaskService
 
+
 router = APIRouter(prefix="/tasks")
 
 

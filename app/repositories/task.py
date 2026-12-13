@@ -1,11 +1,13 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
 from app.models.tasks import TaskORM
 
 
 class TaskRepository:
     def __init__(self, db: Session) -> None:
         self.db = db
+
 
     def get_all(self) -> list[TaskORM]:
         return self.db.scalars(select(TaskORM)).all()
