@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     redis_url: str
     cache_ttl_seconds: int
     cache_task_key: str
+    cache_categories_key: str
     allow_origins: list[str]
 
     # Указываем, откуда читать переменные
