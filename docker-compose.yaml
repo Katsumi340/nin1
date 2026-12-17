@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: .
+    container_name: fastapi-tasks
+    env_file:
+    - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgres-tasks
+    environment:
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    ports:
+      - "5432:5432"
+      
+
+  redis:
+    image: redis:alpine
+    container_name: redis-tasks
+    ports:
+      - "6379:6379"
+
